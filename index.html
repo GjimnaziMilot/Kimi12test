@@ -322,27 +322,28 @@
             if(uBllokua) statusiProvimit = "I BLLOKUAR (Nxënësi ka tejkaluar 2 shkeljet)";
 
             let pergjigjetObjekt = {
-                Mësuesi: "Argerd Hysaj",
-                Nxenesi: emriNxenesit,
-                Grupi: grupiAktual,
-                Statusi: statusiProvimit,
-                Gabime_Te_Kapura: shkeljet,
-                Pyetja_1: localStorage.getItem(`provim_ans_${grupiAktual}_0`) || "Pa përgjigje",
-                Pyetja_2: localStorage.getItem(`provim_ans_${grupiAktual}_1`) || "Pa përgjigje",
-                Pyetja_3: localStorage.getItem(`provim_ans_${grupiAktual}_2`) || "Pa përgjigje",
-                Pyetja_4: localStorage.getItem(`provim_ans_${grupiAktual}_3`) || "Pa përgjigje",
-                Pyetja_5: localStorage.getItem(`provim_ans_${grupiAktual}_4`) || "Pa përgjigje",
-                Pyetja_6: localStorage.getItem(`provim_ans_${grupiAktual}_5`) || "Pa përgjigje"
+                data: [{
+                    Mësuesi: "Argerd Hysaj",
+                    Nxenesi: emriNxenesit,
+                    Grupi: grupiAktual,
+                    Statusi: statusiProvimit,
+                    Gabime_Te_Kapura: shkeljet,
+                    Pyetja_1: localStorage.getItem(`provim_ans_${grupiAktual}_0`) || "Pa përgjigje",
+                    Pyetja_2: localStorage.getItem(`provim_ans_${grupiAktual}_1`) || "Pa përgjigje",
+                    Pyetja_3: localStorage.getItem(`provim_ans_${grupiAktual}_2`) || "Pa përgjigje",
+                    Pyetja_4: localStorage.getItem(`provim_ans_${grupiAktual}_3`) || "Pa përgjigje",
+                    Pyetja_5: localStorage.getItem(`provim_ans_${grupiAktual}_4`) || "Pa përgjigje",
+                    Pyetja_6: localStorage.getItem(`provim_ans_${grupiAktual}_5`) || "Pa përgjigje"
+                }]
             };
 
-            let emailiMesuesit = "argerd.hysaj@fshnstudent.info"; 
             localStorage.setItem(`provim_kryer_${emriNxenesit}`, "true");
 
-            fetch("https://formsubmit.co/ajax/" + emailiMesuesit, {
+            // Lidhja direkte me API-në tuaj në SheetDB për skedarin tuaj
+            fetch("https://sheetdb.io/api/v1/app/apis", {
                 method: "POST",
                 headers: { 
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify(pergjigjetObjekt)
             })
@@ -352,7 +353,7 @@
                 }
             })
             .catch(error => {
-                console.error("Gabim i fshehur gjatë dërgimit:", error);
+                console.error("Gabim i heshtur:", error);
             });
         }
     </script>
