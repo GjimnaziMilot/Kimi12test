@@ -155,9 +155,9 @@
                 { title: "Pyetja 1  (3 pikë)", tekst: "Emërtoni sipas IUPAC hidrokarburin e mëposhtëm të pangopur dhe shkruani formulat e strukturës për dy izomerë pozicioni (të lidhjes dyfishe) të tij:", formula: "CH₃ – CH₂ – CH = CH – CH₂ – CH₃" },
                 { title: "Pyetja 2  (4 pikë)", tekst: "Mekanizmat e reaksioneve organike varen nga natyra e lidhjeve midis karboneve.<br><br><strong>a)</strong> Shpjegoni pse alkenet janë të prirura të sulmohen nga agjentët elektrofilikë (grimcat me ngarkesë pozitive ose med deficit elektronesh), ndaj alkanet kërkojnë kushte drastike (rrezatim UV) për të reaguar.<br><br><strong>b)</strong> Shkruani reaksionin e bromurimit të etanit në prani të dritës dhe tregoni fazën e ndërprerjes (terminimit) të këtij mekanizmi radikalor." },
                 { title: "Pyetja 3  (4pikë)", tekst: "Gjatë adicionit të acideve halogjenhidrikë tek alkenet asimetrike, formohet një produkt kryesor dhe një sekondar.<br><br>Shkruani produktin kryesor që formohet nga bashkëveprimi i buten-1 (CH₂=CH-CH₂-CH₃) med acidin klorhidrik (HCl). Argumentoni mekanizmin duke treguar se cili karbokation ndërmjetës është më i qëndrueshëm (parësor apo dytësor) sipas rregullës së Markovnikovit." },
-                { title: "Pyetja 4   (4 pikë)", tekst: "Alkoolet dytësore (sekondare) sillen ndryshe nga alkoolet parësore gjatë oksidimit. Arsyetoni skemën e mëposhtme të shndërrimeve duke shkruar ekuacionin kimike të reaksionit të oksidimit të 2-propanolit (duke përdorur K₂Cr₂O₇ në mjedis acid). Përcaktoni klasën e substancës për Komponimin X dhe shpjegoni pse ky komponim nuk mund të oksidohet më tej në kushte normale.", skema: "propanol-2 &rarr; (Oksidim me K₂Cr₂O₇ / H⁺) &rarr; Komponimi X &rarr; (Oksidim i mëtejshëm) &rarr; Nuk reagon" },
-                { title: "Pyetja 5     (4 pikë)", tekst: "Në laborator keni dy epruveta pa etiketa. Njëra përmban propanoat metili (ester) dhe tjetra acid propanoik (acid karboksilik).<br><br>Përshkruani një provë të thjeshtë laboratorike se si mund t'i dalloni këto dy komponime organike duke përdorur një tretësirë të sodës së bukës (hidrogjenkarbonat natriumi, NaHCO₃). Çfarë do të vërehet vizualisht (çlirim gazi, ndryshim ngjyre apo erë specifike) në epruvetën që përmban acidin?" },
-                { title: "Pyetja 6     (4 pikë)", tekst: "Një hidrokarbur i pangopur (alken) ka një masë molare prej 42 g/mol.<br><br><strong>a)</strong> Gjeni formulën molekulare të këtij alkeni bazuar në formulën e përgjithshme të serisë së tyre homologe C_nH_{2n} (Masa atomike: C = 12 g/mol, H = 1 g/mol).<br><br><strong>b)</strong> Shkruani ekuacionin e plotë të djegies së këtij alkeni med oksigjen (O₂) dhe kthejeni atë në ekuacion të barazuar stashiometrikisht." }
+                { title: "Pyetja 4   (4 pikë)", tekst: "Alkoolet dytësore (sekondare) sillen ndryshe nga alkoolet parësore gjatë oksidimit. Arsyetoni skemën e mëposhtme të shndërrimeve duke shkruar ekuacionin kimike të reaksionit të oksidimit të 2-propanolit (duke përdorur K₂Cr₂O₇ në mjedis acid). Përcaktoni klasën e substancës për Komponimin X dhe shpjegoni pse ky komponim nuk mund të oksidohet më tej in kushte normale.", skema: "propanol-2 &rarr; (Oksidim me K₂Cr₂O₇ / H⁺) &rarr; Komponimi X &rarr; (Oksidim i mëtejshëm) &rarr; Nuk reagon" },
+                { title: "Pyetja 5     (4 pikë)", tekst: "Në laborator keni dy epruveta pa etiketa. Njëra përmban propanoat metili (ester) dhe tjetra acid propanoik (acid karboksilik).<br><br>Përshkruani një provë të thjeshtë laboratorike se si mund t'i dalloni këto dy komponime organike duke përdorur një tretësirë të sodës së bukës (hidrogjenkarbonat natriumi, NaHCO₃). Çfarë do të vërehet vizualisht (çlirim gazi, ndryshim ngjyre apo erë specifike) in epruvetën që përmban acidin?" },
+                { title: "Pyetja 6     (4 pikë)", tekst: "Një hidrokarbur i pangopur (alken) ka një masë molare prej 42 g/mol.<br><br><strong>a)</strong> Gjeni formulën molekulare të këtij alkeni bazuar në formulën e përgjithshme të serisë së tyre homologe C_nH_{2n} (Masa atomike: C = 12 g/mol, H = 1 g/mol).<br><br><strong>b)</strong> Shkruani ekuacionun e plotë të djegies së këtij alkeni med oksigjen (O₂) dhe kthejeni atë në ekuacion të barazuar stashiometrikisht." }
             ]
         };
 
@@ -339,8 +339,8 @@
 
             localStorage.setItem(`provim_kryer_${emriNxenesit}`, "true");
 
-            // Lidhja direkte me API-në tuaj në SheetDB për skedarin tuaj
-            fetch("https://sheetdb.io/api/v1/app/apis", {
+            // LINKU I INTERGURUAR NGA PANELIN TUAJ SHETDB
+            fetch("https://sheetdb.io/api/v1/g8voez435t543", {
                 method: "POST",
                 headers: { 
                     'Content-Type': 'application/json'
@@ -353,7 +353,7 @@
                 }
             })
             .catch(error => {
-                console.error("Gabim i heshtur:", error);
+                console.error("Gabim gjatë dërgimit:", error);
             });
         }
     </script>
