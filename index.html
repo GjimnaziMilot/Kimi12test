@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Test Kimi - Klasa 12 (Me Zgjedhje)</title>
+    <style>
+        /* Stilimi i Përgjithshëm Serioz & Akademik */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #1e293b; padding: 40px 20px; line-height: 1.5; }
+        .container { max-width: 760px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 8px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03); border: 1px solid #e2e8f0; }
+        
+        .info-provim { font-size: 0.85rem; color: #64748b; margin-bottom: 25px; text-align: center; font-weight: 600; uppercase; letter-spacing: 0.5px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 15px; }
+        .header-test { border-bottom: 2px solid #0f172a; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header-test h3 { font-size: 1.25rem; font-weight: 700; color: #0f172a; }
+        
+        .timer-box { background-color: #0f172a; color: #ffffff; padding: 6px 14px; border-radius: 4px; font-weight: 600; font-size: 0.95rem; font-family: monospace; letter-spacing: 0.5px; }
+        
+        /* Ekranët */
+        .screen { display: none; }
+        .screen.active { display: block; }
+        
+        /* Login Box */
+        .login-box { text-align: center; padding: 30px 0; }
+        .login-box h2 { font-size: 1.75rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+        .login-box input { width: 100%; max-width: 400px; padding: 14px; margin: 20px 0; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1.1rem; text-align: center; color: #0f172a; background-color: #f8fafc; -webkit-user-select: text; user-select: text; transition: border-color 0.2s, background-color 0.2s; }
+        .login-box input:focus { outline: none; border-color: #0f172a; background-color: #ffffff; }
+        
+        /* Pyetjet */
+        .ushtrimi { background: #ffffff; padding: 10px 0; }
+        .titull-pyetje { font-weight: 700; font-size: 1.15rem; color: #0f172a; margin-bottom: 15px; letter-spacing: -0.3px; }
+        .tekst-pyetje { font-size: 1.05rem; color: #334155; margin-bottom: 20px; line-height: 1.6; }
+        
+        /* Formulat dhe Skemat Kimike */
+        .formula { font-family: "Courier New", Courier, monospace; font-size: 1.25rem; font-weight: 700; color: #0f172a; background: #f1f5f9; padding: 14px; text-align: center; border-radius: 6px; margin: 20px 0; border: 1px solid #e2e8f0; }
+        .skema { background: #f8fafc; padding: 16px; text-align: center; font-weight: 600; border-left: 4px solid #0f172a; margin: 20px 0; font-size: 1rem; color: #334155; }
+        
+        /* Kutia e shkrimit të përgjigjes */
+        .pergjigje-box textarea { width: 100%; height: 180px; padding: 16px; border: 1px solid #cbd5e1; border-radius: 6px; resize: none; font-size: 1.05rem; color: #0f172a; line-height: 1.6; background-color: #fafafa; -webkit-user-select: text !important; user-select: text !important; transition: border-color 0.2s, background-color 0.2s; }
+        .pergjigje-box textarea:focus { outline: none; border-color: #0f172a; background-color: #ffffff; }
+        
+        /* Butonat e Navigimit */
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 35px; border-top: 1px solid #e2e8f0; padding-top: 25px; }
+        .btn { padding: 12px 28px; border: 1px solid transparent; border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-weight: 600; transition: background-color 0.15s, border-color 0.15s, color 0.15s; text-align: center; }
+        
+        .btn-start { background-color: #0f172a; color: #ffffff; width: 100%; max-width: 400px; font-size: 1rem; }
+        .btn-start:hover { background-color: #1e293b; }
+        
+        .btn-next { background-color: #0f172a; color: #ffffff; margin-left: auto; }
+        .btn-next:hover { background-color: #1e293b; }
+        
+        .btn-prev { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+        .btn-prev:hover { background-color: #f1f5f9; color: #1e293b; }
+        
+        .btn-submit { background-color: #16a34a; color: #ffffff; margin-left: auto; }
+        .btn-submit:hover { background-color: #15803d; }
+        
+        /* Ekrani i Bllokimit (Kopjimi) */
+        #bllokuar-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000000; color: #ef4444; text-align: center; padding-top: 15%; font-size: 2rem; font-weight: 700; z-index: 9999; padding-left: 40px; padding-right: 40px; }
+        #bllokuar-screen span { font-size: 1.15rem; color: #94a3b8; font-weight: 400; display: block; margin-top: 20px; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        /* Mesazhi Falënderues i Mësuesit */
+        .mesazh-falenderimi { background: #fdfbf7; border: 1px solid #f5efe6; border-top: 3px solid #b45309; padding: 30px; border-radius: 6px; margin-top: 30px; text-align: left; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .mesazh-falenderimi p.tekst-mesazhi { font-size: 1.15rem; font-style: italic; line-height: 1.7; color: #451a03; font-weight: 400; margin-bottom: 20px; }
+        .mesazh-falenderimi p.firma-mesuesi { text-align: right; font-weight: 700; color: #0f172a; font-size: 1.05rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div id="bllokuar-screen">
+        <p>TESTI U BLLOKUA PËRFUNDIMISHT!</p>
+        <span>
+            Keni shkelur rregullat e sigurisë së provimit duke dalë nga faqja ose duke ndryshuar përmasat e dritares më shumë se 2 herë.<br><br>
+            Përgjigjet tuaja të deritanishme u regjistruan dhe u dërguan automatikisht te mësuesi për vlerësim.
+        </span>
+    </div>
+
+    <div class="container" id="main-container">
+        <div class="info-provim">TEST KIMIE (KURRIKULA ME ZGJEDHJE) | Viti Akademik 2025-2026<br>Periudha III - Prill-Maj 2026</div>
+        
+        <div id="screen-login" class="screen active">
+            <div class="login-box">
+                <h2>Identifikimi i Nxënësit</h2>
+                <p style="color: #64748b; font-size: 0.95rem; margin-top: 5px;">Ju lutem shkruani emrin dhe mbiemrin tuaj të plotë sipas regjistrit zyrtar.</p>
+                <input type="text" id="student-name" placeholder="Emër Mbiemër" autocomplete="off"><br>
+                <button class="btn btn-start" onclick="nisProvimin()">Fillo Testin</button>
+            </div>
+        </div>
+
+        <div id="screen-test" class="screen">
+            <div class="header-test">
+                <h3 id="nr-pyetjeje">Pyetja 1 nga 6 (<span id="grupi-label"></span>)</h3>
+                <div class="timer-box" id="global-timer">45:00</div>
+            </div>
+            
+            <div id="pyetjet-dinamike"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-prev" id="btn-mbrapsht" onclick="pyetjaEparshme()">&larr; Mbrapsht</button>
+                <button class="btn btn-next" id="btn-para" onclick="pyetjaTjetre()">Para &rarr;</button>
+                <button class="btn btn-submit" id="btn-dorëzo" style="display:none;" onclick="dorëzoProvimin(false)">Përfundo Testin</button>
+            </div>
+        </div>
+
+        <div id="screen-finished" class="screen" style="text-align: center; padding: 20px 0;">
+            <h2 style="color: #16a34a; font-size: 1.8rem; font-weight: 700;">Testi është përfunduar me sukses!</h2>
+            
+            <div class="mesazh-falenderimi">
+                <p class="tekst-mesazhi">
+                    "Ky është testi i fundit i kimisë! Ju falenderoj për 3 vitet e mrekullueshme dhe ju uroj shumë suksese në ëndrrat tuaja të reja! Mos harroni gjithmonë do të jem vetëm një mesazh larg nga ju."
+                </p>
+                <p class="firma-mesuesi">
+                    Mësuesi i juaj i Kimisë<br>
+                    <span style="font-weight: 800; color: #b45309;">Argerd Hysaj.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const listaNxenesve = [
+            { emri: "ALESJA VESELI", grupi: "A" },
+            { emri: "ARDIT VESELI", grupi: "B" },
+            { emri: "ARGITA PRENI", grupi: "A" },
+            { emri: "ARMEND KASMI", grupi: "B" },
+            { emri: "BLERTA KASMI", grupi: "A" },
+            { emri: "DANIELA KOLAJ", grupi: "B" },
+            { emri: "EMILJANO MIHANA", grupi: "A" },
+            { emri: "ENEDA VESELI", grupi: "B" },
+            { emri: "ENXHI KASMI", grupi: "A" },
+            { emri: "ERISTEA MARKU", grupi: "B" },
+            { emri: "FABIONA KOLA", grupi: "A" },
+            { emri: "IRSA BRAHIMI", grupi: "B" },
+            { emri: "KLEANDA KOLA", grupi: "A" },
+            { emri: "KLEVIS LIKAJ", grupi: "B" },
+            { emri: "KLISTA HIDRI", grupi: "A" },
+            { emri: "LEDJON ALIU", grupi: "B" },
+            { emri: "SAMUEL KASMI", grupi: "A" },
+            { emri: "SERENA KOKAJ", grupi: "B" },
+            { emri: "SIBORA KOLA", grupi: "A" },
+            { emri: "SINDI ÇUPI", grupi: "B" },
+            { emri: "VJOLENTINA PJETRI", grupi: "A" }
+        ];
+
+        const pyetjetStruktura = {
+            "A": [
+                { title: "Pyetja 1  (3 pikë)", tekst: "Emërtoni sipas IUPAC hidrokarburin e mëposhtëm dhe shkruani formulat e strukturës për dy izomerë pozicioni të tij:", formula: "CH₃ – CH = CH – CH₂ – CH₃" },
+                { title: "Pyetja 2    (3 pikë)", tekst: "Alkanet dhe alkenet japin reaksione të ndryshme med halogjenet për shkak të strukturës së tyre.<br><br><strong>a)</strong> Shpjegoni pse alkanet japin reaksione zëvendësimi radikalor, ndaj alkenet japin reaksione adicioni elektrofilik.<br><br><strong>b)</strong> Shkruani reaksionin e dritës (klorurimi i metanit) dhe tregoni fazën e iniciimit të tij." },
+                { title: "Pyetja 3  (4 pikë)", tekst: "Shkruani produktin kryesor që formohet nga bashkëveprimi i propenit (CH₃-CH=CH₂) me acidin bromhidrik (HBr). Argumentoni zgjedhjen tuaj duke u bazuar në rregullën e Markovnikovit dhe qëndrueshmërinë e karbokationit ndërmjetës." },
+                { title: "Pyetja 4  (4 pikë)", tekst: "Komponimet e karbonit përfshijnë edhe grupet funksionore me oksigjen. Arsyetoni skemën e mëposhtme të shndërrimeve duke shkruar ekuacionet kimike të reaksioneve (përdorni si agjent oksidues K₂Cr₂O₇ në mjedis acid). Përcaktoni klasën e substancave për A dhe B.", skema: "Etanol &rarr; (Oksidim i butë) &rarr; Komponimi A &rarr; (Oksidim i mëtejshëm) &rarr; Komponimi B" },
+                { title: "Pyetja 5 (4 pikë)", tekst: "Në dy epruveta të paetiketuara ndodhen përkatësisht heksan (alkan) dhe heksen (alken). Përshkruani një provë të thjeshtë laboratorike se si mund t'i dalloni këto dy substanca nga njëra-tjetra duke përdorur ujin e bromit (Br₂ / H₂O), dhe tregoni çfarë ndryshimi vizual do të vërehet." },
+                { title: "Pyetja 6  (4 pikë)", tekst: "Një hidrokarbur i ngopur (alkan) ka një masë molare prej 58 g/mol.<br><br><strong>a)</strong> Gjeni formulën molekulare të këtij alkani (Masa atomike: C = 12 g/mol, H = 1 g/mol).<br><br><strong>b)</strong> Shkruani ekuacionin e djegies së plotë të këtij alkani me oksigjenyn e ajrit dhe barazojeni atë." }
+            ],
+            "B": [
+                { title: "Pyetja 1  (3 pikë)", tekst: "Emërtoni sipas IUPAC hidrokarburin e mëposhtëm të pangopur dhe shkruani formulat e strukturës për dy izomerë pozicioni (të lidhjes dyfishe) të tij:", formula: "CH₃ – CH₂ – CH = CH – CH₂ – CH₃" },
+                { title: "Pyetja 2  (4 pikë)", tekst: "Mekanizmat e reaksioneve organike varen nga natyra e lidhjeve midis karboneve.<br><br><strong>a)</strong> Shpjegoni pse alkenet janë të prirura të sulmohen nga agjentët elektrofilikë (grimcat me ngarkesë pozitive ose me deficit elektronesh), ndaj alkanet kërkojnë kushte drastike (rrezatim UV) për të reaguar.<br><br><strong>b)</strong> Shkruani reaksionin e bromurimit të etanit në prani të dritës dhe tregoni fazën e ndërprerjes (terminimit) të këtij mekanizmi radikalor." },
+                { title: "Pyetja 3  (4pikë)", tekst: "Gjatë adicionit të acideve halogjenhidrikë tek alkenet asimetrike, formohet një produkt kryesor dhe një sekondar.<br><br>Shkruani produktin kryesor që formohet nga bashkëveprimi i buten-1 (CH₂=CH-CH₂-CH₃) me acidin klorhidrik (HCl). Argumentoni mekanizmin duke treguar se cili karbokation ndërmjetës është më i qëndrueshëm (parësor apo dytësor) sipas rregullës së Markovnikovit." },
+                { title: "Pyetja 4   (4 pikë)", tekst: "Alkoolet dytësore (sekondare) sillen ndryshe nga alkoolet parësore gjatë oksidimit. Arsyetoni skemën e mëposhtme të shndërrimeve duke shkruar ekuacionin kimike të reaksionit të oksidimit të 2-propanolit (duke përdorur K₂Cr₂O₇ në mjedis acid). Përcaktoni klasën e substancës për Komponimin X dhe shpjegoni pse ky komponim nuk mund të oksidohet më tej në kushte normale.", skema: "propanol-2 &rarr; (Oksidim me K₂Cr₂O₇ / H⁺) &rarr; Komponimi X &rarr; (Oksidim i mëtejshëm) &rarr; Nuk reagon" },
+                { title: "Pyetja 5     (4 pikë)", tekst: "Në laborator keni dy epruveta pa etiketa. Njëra përmban propanoat metili (ester) dhe tjetra acid propanoik (acid karboksilik).<br><br>Përshkruani një provë të thjeshtë laboratorike se si mund t'i dalloni këto dy komponime organike duke përdorur një tretësirë të sodës së bukës (hidrogjenkarbonat natriumi, NaHCO₃). Çfarë do të vërehet vizualisht (çlirim gazi, ndryshim ngjyre apo erë specifike) në epruvetën që përmban acidin?" },
+                { title: "Pyetja 6     (4 pikë)", tekst: "Një hidrokarbur i pangopur (alken) ka një masë molare prej 42 g/mol.<br><br><strong>a)</strong> Gjeni formulën molekulare të këtij alkeni bazuar në formulën e përgjithshme të serisë së tyre homologe C_nH_{2n} (Masa atomike: C = 12 g/mol, H = 1 g/mol).<br><br><strong>b)</strong> Shkruani ekuacionin e plotë të djegies së këtij alkeni med oksigjen (O₂) dhe kthejeni atë në ekuacion të barazuar stashiometrikisht." }
+            ]
+        };
+
+        let grupiAktual = "";
+        let pyetjaAktualeIndex = 0;
+        let countdown;
+        let shkeljet = 0;
+        const maxShkelje = 2; 
+        let eshteMesuesi = false;
+
+        function nisProvimin() {
+            let inputName = document.getElementById('student-name').value.trim().toUpperCase();
+            
+            if(inputName === "ARGERD HYSAJ") {
+                eshteMesuesi = true;
+                let zgjedhja = prompt("Mirëseerdhët Mësues Argerd! Cilin grup dëshironi të demonstroni? Shkruani A ose B:").trim().toUpperCase();
+                grupiAktual = (zgjedhja === "B") ? "B" : "A";
+                aktivizoEkraniTestit();
+                return;
+            }
+
+            if(inputName === "GILDA HYSENI") {
+                alert("Ju nuk jeni e regjistruar për ta zhvilluar këtë test online.");
+                return;
+            }
+
+            let nxenesiGjetur = listaNxenesve.find(n => n.emri === inputName);
+            if(!nxenesiGjetur) {
+                alert("Emri nuk u gjet! Ju lutem shkruani saktë Emër Mbiemër si në regjistër.");
+                return;
+            }
+
+            if (localStorage.getItem(`provim_kryer_${inputName}`) === "true") {
+                alert("Ndalohet ritestimi! Ju e keni dorëzuar një herë këtë test!");
+                return;
+            }
+
+            grupiAktual = nxenesiGjetur.grupi;
+            aktivizoEkraniTestit();
+        }
+
+        function aktivizoEkraniTestit() {
+            document.getElementById('grupi-label').textContent = "Grupi " + grupiAktual;
+            document.getElementById('screen-login').classList.remove('active');
+            document.getElementById('screen-test').classList.add('active');
+
+            shfaqPyetjen(0);
+            nisKohamatesin();
+            
+            if (!eshteMesuesi) {
+                aktivizoSisteminSigurise();
+            }
+        }
+
+        function shfaqPyetjen(index) {
+            pyetjaAktualeIndex = index;
+            let pyetjeData = pyetjetStruktura[grupiAktual][index];
+            let htmlKodi = `
+                <div class="ushtrimi">
+                    <div class="titull-pyetje">${pyetjeData.title}</div>
+                    <div class="tekst-pyetje">${pyetjeData.tekst}</div>
+                    ${pyetjeData.formula ? `<div class="formula">${pyetjeData.formula}</div>` : ''}
+                    ${pyetjeData.skema ? `<div class="skema">${pyetjeData.skema}</div>` : ''}
+                    <div class="pergjigje-box">
+                        <textarea id="pergjigje-${index}" placeholder="Shkruani përgjigjen tuaj shkencore këtu..." oninput="ruajTekstin(${index})"></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('pyetjet-dinamike').innerHTML = htmlKodi;
+            document.getElementById('nr-pyetjeje').innerHTML = `Pyetja ${index + 1} nga 6 (<span style="color:#0f172a;">Grupi ${grupiAktual}</span>)`;
+
+            document.getElementById(`pergjigje-${index}`).value = localStorage.getItem(`provim_ans_${grupiAktual}_${index}`) || '';
+
+            document.getElementById('btn-mbrapsht').style.visibility = (index === 0) ? 'hidden' : 'visible';
+            if(index === 5) {
+                document.getElementById('btn-para').style.display = 'none';
+                document.getElementById('btn-dorëzo').style.display = 'block';
+            } else {
+                document.getElementById('btn-para').style.display = 'block';
+                document.getElementById('btn-dorëzo').style.display = 'none';
+            }
+        }
+
+        function ruajTekstin(index) {
+            let teksti = document.getElementById(`pergjigje-${index}`).value;
+            localStorage.setItem(`provim_ans_${grupiAktual}_${index}`, teksti);
+        }
+
+        function pyetjaTjetre() { if(pyetjaAktualeIndex < 5) shfaqPyetjen(pyetjaAktualeIndex + 1); }
+        function pyetjaEparshme() { if(pyetjaAktualeIndex > 0) shfaqPyetjen(pyetjaAktualeIndex - 1); }
+
+        function nisKohamatesin() {
+            let kohaNeSekonda = 45 * 60;
+            countdown = setInterval(function() {
+                kohaNeSekonda--;
+                if (kohaNeSekonda <= 0) {
+                    clearInterval(countdown);
+                    dorëzoProvimin(true);
+                }
+                let min = Math.floor(kohaNeSekonda / 60);
+                let sek = kohaNeSekonda % 60;
+                document.getElementById('global-timer').textContent = (min < 10 ? '0'+min : min) + ":" + (sek < 10 ? '0'+sek : sek);
+            }, 1000);
+        }
+
+        function aktivizoSisteminSigurise() {
+            function regjistroShkeljen() {
+                shkeljet++;
+                if (shkeljet > maxShkelje) {
+                    clearInterval(countdown);
+                    dorëzoProvimin(false, true); 
+                } else {
+                    alert(`KUJDES: SHKELJE E RREGULLORES (${shkeljet}/${maxShkelje})!\nNuk lejohet dalja nga faqja, ndryshimi i dritares apo minimizimi.\n\nNëse kryeni më shumë se 2 shkelje, testi juaj do të bllokohet automatikisht.`);
+                }
+            }
+
+            document.addEventListener("visibilitychange", function() { if (document.hidden) regjistroShkeljen(); });
+            window.addEventListener("blur", function() { setTimeout(function() { if (!document.hidden) regjistroShkeljen(); }, 250); });
+
+            const fillestareHeight = window.innerHeight;
+            const fillestareWidth = window.innerWidth;
+            window.addEventListener('resize', function() {
+                if (window.innerHeight < (fillestareHeight * 0.82) || window.innerWidth < (fillestareWidth * 0.82)) {
+                    regjistroShkeljen();
+                }
+            });
+        }
+
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && ['c','v','u','i','s'].includes(e.key) || e.key === 'PrintScreen') {
+                e.preventDefault();
+                alert("Ky veprim nuk lejohet gjatë provimit!");
+                return false;
+            }
+        });
+
+        function dorëzoProvimin(kohaMbaroi = false, uBllokua = false) {
+            clearInterval(countdown);
+            
+            let emriNxenesit = document.getElementById('student-name').value.trim().toUpperCase();
+            
+            if(eshteMesuesi) {
+                document.getElementById('screen-test').classList.remove('active');
+                document.getElementById('screen-finished').classList.add('active');
+                return;
+            }
+
+            let statusiProvimit = "I dorëzuar normalisht";
+            if(kohaMbaroi) statusiProvimit = "I dorëzuar automatikisht (Mbarim kohe)";
+            if(uBllokua) statusiProvimit = "I BLLOKUAR (Nxënësi ka tejkaluar 2 shkeljet)";
+
+            let pergjigjetObjekt = {
+                Mësuesi: "Argerd Hysaj",
+                Nxenesi: emriNxenesit,
+                Grupi: grupiAktual,
+                Statusi: statusiProvimit,
+                Gabime_Te_Kapura: shkeljet,
+                Pyetja_1: localStorage.getItem(`provim_ans_${grupiAktual}_0`) || "Pa përgjigje",
+                Pyetja_2: localStorage.getItem(`provim_ans_${grupiAktual}_1`) || "Pa përgjigje",
+                Pyetja_3: localStorage.getItem(`provim_ans_${grupiAktual}_2`) || "Pa përgjigje",
+                Pyetja_4: localStorage.getItem(`provim_ans_${grupiAktual}_3`) || "Pa përgjigje",
+                Pyetja_5: localStorage.getItem(`provim_ans_${grupiAktual}_4`) || "Pa përgjigje",
+                Pyetja_6: localStorage.getItem(`provim_ans_${grupiAktual}_5`) || "Pa përgjigje"
+            };
+
+            let emailiMesuesit = "argerd.hysaj@fshnstudent.info"; 
+
+            localStorage.setItem(`provim_kryer_${emriNxenesit}`, "true");
+
+            fetch("https://formsubmit.co/ajax/" + emailiMesuesit, {
+                method: "POST",
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(pergjigjetObjekt)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(uBllokua) {
+                    document.getElementById('main-container').style.display = 'none';
+                    document.getElementById('bllokuar-screen').style.display = 'block';
+                } else {
+                    document.getElementById('screen-test').classList.remove('active');
+                    document.getElementById('screen-finished').classList.add('active');
+                }
+                
+                for(let i=0; i<6; i++) {
+                    localStorage.removeItem(`provim_ans_${grupiAktual}_${i}`);
+                }
+            })
+            .catch(error => {
+                console.error("Gabim gjatë dërgimit:", error);
+                if(uBllokua) {
+                    document.getElementById('main-container').style.display = 'none';
+                    document.getElementById('bllokuar-screen').style.display = 'block';
+                } else {
+                    document.getElementById('screen-test').classList.remove('active');
+                    document.getElementById('screen-finished').classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
